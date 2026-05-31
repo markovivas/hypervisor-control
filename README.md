@@ -2,7 +2,7 @@
 
 Ferramenta simples para ativar, desativar e consultar o status do Hypervisor no Windows por uma interface grafica.
 
-## O que melhorou
+## O que melhorou no sistema
 
 - Elevacao automatica para administrador
 - Consulta de status com tratamento de erro
