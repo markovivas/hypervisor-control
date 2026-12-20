@@ -268,6 +268,31 @@ $form.ClientSize = New-Object System.Drawing.Size(470, 310)
 $form.FormBorderStyle = "FixedDialog"
 $form.MaximizeBox = $false
 $form.BackColor = [System.Drawing.Color]::FromArgb(246, 248, 250)
+$form.TopMost = $true
+
+try {
+    $currentProcessPath = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
+    $isExe = $currentProcessPath -and ([IO.Path]::GetExtension($currentProcessPath) -ieq ".exe") -and ($currentProcessPath -notmatch "\\powershell(_ise)?\.exe$")
+
+    if ($isExe) {
+        $form.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon($currentProcessPath)
+    }
+    elseif ($PSCommandPath) {
+        $iconPath = Join-Path (Split-Path -Parent $PSCommandPath) "hypervisor-control.ico"
+        if (Test-Path -LiteralPath $iconPath) {
+            $form.Icon = New-Object System.Drawing.Icon($iconPath)
+        }
+    }
+}
+catch {
+    # Icone opcional: falha nao deve impedir a abertura.
+}
+
+$form.Add_Shown({
+    $form.Activate()
+    $form.BringToFront()
+    $form.TopMost = $false
+})
 
 $headerPanel = New-Object System.Windows.Forms.Panel
 $headerPanel.Left = 0
